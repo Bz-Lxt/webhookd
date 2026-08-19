@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webhookd</title>
+<style>
+:root{--bg:#0b1220;--panel:#152238;--line:#243044;--ink:#e5eefc;--mut:#94a3b8;--link:#7dd3fc}
+*{box-sizing:border-box}
+body{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:20px 28px;background:#111b2e;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;font-weight:600}
+header p{margin:6px 0 0;color:var(--mut);font-size:13px}
+main{padding:24px 28px;display:grid;gap:16px;max-width:960px}
+card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+card h2{font-size:14px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+dt{color:var(--mut)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+a{color:var(--link)}
+code{background:#0f1a2e;padding:2px 6px;border-radius:4px;font-size:12px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.row card{flex:1;min-width:160px}
+ul{margin:0;padding-left:18px}
+li{margin:4px 0}
+footer{padding:16px 28px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>webhookd 运维页</h1>
+<p>回呼投递器 · SQLite + WAL · Asia/Shanghai</p>
+</header>
+<main>
+<card>
+<h2>健康</h2>
+<dl>
+<dt>探针</dt><dd><a href="/health">GET /health</a></dd>
+<dt>端口</dt><dd><code>18123</code> &rarr; <code>:8080</code></dd>
+</dl>
+</card>
+<div class="row">
+<card>
+<h2>接口</h2>
+<ul>
+<li><a href="/v1/endpoints">GET /v1/endpoints</a></li>
+<li>POST /v1/endpoints</li>
+<li>POST /v1/emit</li>
+<li>POST /v1/flush</li>
+<li><a href="/v1/inbox">GET /v1/inbox</a></li>
+<li><a href="/v1/failures">GET /v1/failures</a></li>
+</ul>
+</card>
+<card>
+<h2>状态</h2>
+<dl>
+<dt>pending</dt><dd>等待投递</dd>
+<dt>inbox</dt><dd>已投递，待确认</dd>
+<dt>acked</dt><dd>已确认</dd>
+<dt>failed</dt><dd>重试耗尽</dd>
+</dl>
+</card>
+</div>
+<card>
+<h2>恢复</h2>
+<p>数据落在容器 <code>/data</code>：<code>hook.sqlite</code> 与 <code>journal.wal</code>。进程被杀死后重启会重放 WAL，使最后一次成功提交的投递重新可见。</p>
+</card>
+</main>
+<footer>webhookd · embed.FS</footer>
+</body>
+</html>
